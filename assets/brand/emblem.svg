@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Mall of the Dead emblem: the source of truth for every icon and the share card.
+       A neon "M" over a tiled mall floor. After editing, run `npm run build-icons`.
+       tools/build-icons.mjs relies on the ids: "backdrop" (full bleed), "mark" (scaled for
+       maskable and small icons) and "floor" (left out of the favicons). Keep the mark inside the
+       middle of the square, and don't add <text>: the build must not depend on installed fonts. -->
+  <defs>
+    <radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="256" cy="230" r="330">
+      <stop offset="0" stop-color="#3a0b5c"/>
+      <stop offset="0.55" stop-color="#1a0333"/>
+      <stop offset="1" stop-color="#0a0014"/>
+    </radialGradient>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" y1="126" x2="0" y2="336">
+      <stop offset="0" stop-color="#ff9ae4"/>
+      <stop offset="0.35" stop-color="#ff4fb8"/>
+      <stop offset="1" stop-color="#ff2fd0"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+  <g id="backdrop">
+    <rect width="512" height="512" fill="url(#bg)"/>
+  </g>
+  <g id="mark">
+    <path d="M104 336V126H178L256 222L334 126H408V336H344V230L256 332L168 230V336Z" fill="#ff2fd0" opacity="0.75" filter="url(#glow)"/>
+    <!-- the sign's 3D side, then its lit face -->
+    <path d="M104 336V126H178L256 222L334 126H408V336H344V230L256 332L168 230V336Z" fill="#7a0c78" stroke="#7a0c78" stroke-width="4" transform="translate(0 14)"/>
+    <path d="M104 336V126H178L256 222L334 126H408V336H344V230L256 332L168 230V336Z" fill="url(#face)"/>
+    <!-- neon tube -->
+    <path d="M136 316V146H169L256 253L343 146H376V316" fill="none" stroke="#fff0fb" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="floor" fill="none" stroke="#2ee6ff" stroke-linecap="round">
+      <path d="M118 372H394" stroke-width="10"/>
+      <path d="M108 396H404M92 422H420" stroke-width="4" opacity="0.7"/>
+      <path d="M154 374L132 422M205 374L194 422M256 374V422M307 374L318 422M358 374L380 422" stroke-width="4" opacity="0.7"/>
+    </g>
+  </g>
+</svg>
