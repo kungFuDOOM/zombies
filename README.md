@@ -90,7 +90,7 @@ src/net.js, netstate.js, lobby.js   online co-op
 src/audio.js, music.js, music-data.js   synthesized sound and music
 vendor/           three.js and PeerJS (MIT)
 test/             node:test suite
-tools/            asset, voice and music build scripts
+tools/            asset, icon, voice and music build scripts
 ```
 
 ## Rebuilding the 3D assets
@@ -101,6 +101,10 @@ The prepared models are committed, so this is only needed to change which models
 npm install
 npm run build-assets -- kaykit
 ```
+
+## Icons and share card
+
+The home-screen icons, favicons and link-preview image all come from `assets/brand/emblem.svg`. After editing it, run `npm run build-icons` and commit the results.
 
 ## Tests
 

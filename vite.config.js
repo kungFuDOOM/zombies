@@ -5,12 +5,15 @@ import { cpSync, mkdirSync } from 'node:fs';
 
 // Files that must ship untouched: import-map targets, models, voices, the service worker and
 // manifest (sw.js must stay a plain file at the site root so its scope is the whole /zombies/).
-const STATIC = ['vendor', 'assets', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '.nojekyll'];
+const ICONS = ['icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png',
+  'apple-touch-icon.png', 'favicon-32.png', 'favicon.svg', 'og-image.png'];
+const STATIC = ['vendor', 'assets', 'sw.js', 'manifest.webmanifest', ...ICONS, '.nojekyll'];
 
 export default defineConfig({
   base: process.env.BASE_PATH || '/zombies/',
   publicDir: false,
   build: {
+    assetsInlineLimit: 0, // never turn a small icon into a data: URL; the rewrite below needs its file name
     outDir: 'dist',
     emptyOutDir: true,
     modulePreload: { polyfill: false }, // no extra inline/preload script: keeps the CSP hash valid
@@ -26,11 +29,15 @@ export default defineConfig({
     // Vite would hash the manifest/icons (breaking the manifest's relative start_url and icon
     // paths), so point the <link>s at the plain copies shipped below and drop the hashed ones.
     generateBundle(_, bundle) {
-      for (const k of Object.keys(bundle)) if (/^assets\/(manifest|icon-\d+)-/.test(k)) delete bundle[k];
       const html = bundle['index.html'];
-      html.source = String(html.source)
-        .replace(/href="[^"]*\/assets\/manifest-[^"]+"/, 'href="manifest.webmanifest"')
-        .replace(/href="[^"]*\/assets\/icon-192-[^"]+"/g, 'href="icon-192.png"');
+      let source = String(html.source);
+      for (const file of ['manifest.webmanifest', ...ICONS]) {
+        const [, name, ext] = /^(.*)\.(\w+)$/.exec(file);
+        const hashed = `assets/${name}-[\\w-]{8}\\.${ext}`;
+        for (const k of Object.keys(bundle)) if (new RegExp(`^${hashed}$`).test(k)) delete bundle[k];
+        source = source.replace(new RegExp(`href="[^"]*/${hashed}"`, 'g'), `href="${file}"`);
+      }
+      html.source = source;
     },
     closeBundle() {
       mkdirSync('dist', { recursive: true });

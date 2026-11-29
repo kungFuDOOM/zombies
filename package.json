@@ -9,6 +9,7 @@
     "test": "node --test",
     "build-assets": "node tools/build-assets.mjs",
     "build-characters": "node tools/build-characters.mjs",
+    "build-icons": "node tools/build-icons.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -16,6 +17,7 @@
     "@gltf-transform/core": "^4.0.0",
     "@gltf-transform/extensions": "^4.0.0",
     "@gltf-transform/functions": "^4.0.0",
+    "@resvg/resvg-js": "^2.6.2",
     "meshoptimizer": "^0.22.0",
     "playwright-core": "^1.65.1",
     "vite": "^8.3.8"

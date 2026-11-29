@@ -11,9 +11,9 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('.', import.meta.url));
 const port = Number(process.env.PORT) || 8080;
 const host = process.env.HOST || '127.0.0.1';
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.vtt': 'text/vtt; charset=utf-8', '.webmanifest': 'application/manifest+json' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.vtt': 'text/vtt; charset=utf-8', '.webmanifest': 'application/manifest+json' };
 // only the game's files are served (not the source of tools, tests, node_modules or git)
-const SERVED = /^(index\.html|sw\.js|manifest\.webmanifest|icon-\d+\.png|src\/[\w.-]+\.js|vendor\/[\w./-]+\.js|assets\/[\w./-]+\.(glb|png|mp3|mp4|jpg|vtt|json))$/;
+const SERVED = /^(index\.html|sw\.js|manifest\.webmanifest|icon-(maskable-)?\d+\.png|apple-touch-icon\.png|favicon-32\.png|favicon\.svg|og-image\.png|src\/[\w.-]+\.js|vendor\/[\w./-]+\.js|assets\/[\w./-]+\.(glb|png|mp3|mp4|jpg|vtt|json))$/;
 const LOCAL_CONNECT = 'http://localhost:* ws://localhost:* http://127.0.0.1:* ws://127.0.0.1:*';
 const SECURITY = {
   'X-Content-Type-Options': 'nosniff',
